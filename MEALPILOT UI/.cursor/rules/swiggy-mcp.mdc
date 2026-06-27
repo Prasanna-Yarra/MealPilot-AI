@@ -1,0 +1,17 @@
+# Swiggy MCP Integration Rules
+
+Before writing any Swiggy MCP integration code, refer to official docs:
+
+- https://mcp.swiggy.com/builders/llms.txt
+- https://mcp.swiggy.com/builders/llms-full.txt
+- https://mcp.swiggy.com/builders/docs/
+
+Rules:
+- Do not invent MCP tool names.
+- Do not invent request/response schemas.
+- Use only documented Swiggy MCP tools.
+- Do not scrape Swiggy data.
+- Do not modify prices, ratings, ETAs, availability, offers, or restaurant/listing content.
+- Display Swiggy content as returned.
+- Show “Powered by Swiggy” wherever MCP data appears.
+- Keep MCP credentials only in backend, never Angular frontend.

@@ -1,0 +1,4 @@
+@MealPilot.Api_HostAddress = http://localhost:5245
+
+### Swagger (Development)
+GET {{MealPilot.Api_HostAddress}}/swagger/index.html

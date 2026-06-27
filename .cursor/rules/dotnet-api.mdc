@@ -1,0 +1,18 @@
+---
+alwaysApply: false
+---
+
+# .NET API Rules
+
+Project: MealPilot.Api
+
+- Use .NET 8
+- Use Controllers
+- Use Dependency Injection
+- Use HttpClientFactory
+- Use strongly typed DTOs
+- Never expose secrets
+- Read configuration from appsettings or environment variables
+- Log using ILogger
+- Keep controllers thin
+- Business logic belongs in services
