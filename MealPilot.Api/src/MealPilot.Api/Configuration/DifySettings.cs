@@ -7,7 +7,7 @@ public class DifySettings
     /// <summary>
     /// Full Dify chat-messages endpoint URL.
     /// </summary>
-    public string ChatMessagesUrl { get; set; } = "https://api.dify.ai/v1/chat-messages";
+    public string ChatMessagesUrl { get; set; } = string.Empty;
 
     /// <summary>
     /// Dify app API key. Prefer environment variable Dify__ApiKey in production.
@@ -17,5 +17,5 @@ public class DifySettings
     /// <summary>
     /// End-user identifier sent to Dify on each request.
     /// </summary>
-    public string UserId { get; set; } = "pantrypilot-user";
+    public string UserId { get; set; } = string.Empty;
 }

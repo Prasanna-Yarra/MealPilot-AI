@@ -5,4 +5,5 @@ namespace MealPilot.Api.Services.Interfaces;
 /// </summary>
 public interface IDineoutService
 {
+    Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default);
 }

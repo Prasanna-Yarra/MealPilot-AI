@@ -1,3 +1,5 @@
+using MealPilot.Api.DTOs;
+
 namespace MealPilot.Api.Services.Interfaces;
 
 /// <summary>
@@ -5,4 +7,6 @@ namespace MealPilot.Api.Services.Interfaces;
 /// </summary>
 public interface ICommerceGateway
 {
+    Task<CommerceGatewayStatusDto> GetStatusAsync(
+        CancellationToken cancellationToken = default);
 }

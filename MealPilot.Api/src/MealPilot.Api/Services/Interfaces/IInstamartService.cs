@@ -5,4 +5,5 @@ namespace MealPilot.Api.Services.Interfaces;
 /// </summary>
 public interface IInstamartService
 {
+    Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default);
 }

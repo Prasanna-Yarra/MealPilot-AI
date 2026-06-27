@@ -7,4 +7,8 @@ namespace MealPilot.Api.Services.Commerce;
 /// </summary>
 public class DineoutService : IDineoutService
 {
+    public Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default)
+    {
+        return Task.FromResult(false);
+    }
 }
