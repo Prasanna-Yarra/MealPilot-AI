@@ -2,6 +2,8 @@ using MealPilot.Api.Configuration;
 using MealPilot.Api.Services.Commerce;
 using MealPilot.Api.Services.Dify;
 using MealPilot.Api.Services.Interfaces;
+using MealPilot.Api.Services.Swiggy.Auth;
+using MealPilot.Api.Services.Swiggy.Mcp;
 using Microsoft.Extensions.Options;
 
 namespace MealPilot.Api.Extensions;
@@ -30,6 +32,7 @@ public static class ServiceCollectionExtensions
         services.Configure<CorsSettings>(configuration.GetSection(CorsSettings.SectionName));
         services.Configure<DifySettings>(configuration.GetSection(DifySettings.SectionName));
         services.Configure<CommerceSettings>(configuration.GetSection(CommerceSettings.SectionName));
+        services.Configure<SwiggyMcpSettings>(configuration.GetSection(SwiggyMcpSettings.SectionName));
         services.Configure<ApplicationSettings>(configuration.GetSection(ApplicationSettings.SectionName));
 
         return services;
@@ -68,7 +71,26 @@ public static class ServiceCollectionExtensions
             client.Timeout = TimeSpan.FromSeconds(applicationSettings.ExternalRequestTimeoutSeconds);
         });
 
+        services.AddHttpClient(SwiggyMcpClient.HttpClientName, (serviceProvider, client) =>
+        {
+            var applicationSettings = serviceProvider
+                .GetRequiredService<IOptions<ApplicationSettings>>()
+                .Value;
+            var swiggySettings = serviceProvider
+                .GetRequiredService<IOptions<SwiggyMcpSettings>>()
+                .Value;
+
+            client.Timeout = TimeSpan.FromSeconds(applicationSettings.ExternalRequestTimeoutSeconds);
+
+            if (!string.IsNullOrWhiteSpace(swiggySettings.BaseUrl))
+            {
+                client.BaseAddress = new Uri(swiggySettings.BaseUrl);
+            }
+        });
+
         services.AddScoped<IDifyService, DifyService>();
+        services.AddScoped<ISwiggyAuthService, SwiggyAuthService>();
+        services.AddScoped<ISwiggyMcpClient, SwiggyMcpClient>();
 
         return services;
     }

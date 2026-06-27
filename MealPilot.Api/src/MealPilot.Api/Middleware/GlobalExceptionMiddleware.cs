@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Runtime.ExceptionServices;
 using System.Net;
 using MealPilot.Api.Common;
+using MealPilot.Api.Services.Swiggy.Auth;
 
 namespace MealPilot.Api.Middleware;
 
@@ -84,8 +85,7 @@ public class GlobalExceptionMiddleware
         context.Response.StatusCode = statusCode;
         context.Response.ContentType = "application/json";
 
-        var response = ApiResponse<object>.Fail(
-            "An unexpected error occurred while processing the request.");
+        var response = ApiResponse<object>.Fail(GetErrorMessage(exception));
 
         await context.Response.WriteAsJsonAsync(response);
     }
@@ -96,9 +96,19 @@ public class GlobalExceptionMiddleware
         {
             HttpRequestException { StatusCode: not null } httpRequestException =>
                 (int)httpRequestException.StatusCode.Value,
+            SwiggyMcpCredentialsNotConfiguredException => (int)HttpStatusCode.ServiceUnavailable,
             ArgumentException => (int)HttpStatusCode.BadRequest,
             InvalidOperationException => (int)HttpStatusCode.BadRequest,
             _ => (int)HttpStatusCode.InternalServerError
+        };
+    }
+
+    private static string GetErrorMessage(Exception exception)
+    {
+        return exception switch
+        {
+            SwiggyMcpCredentialsNotConfiguredException => SwiggyMcpCredentialsNotConfiguredException.SafeMessage,
+            _ => "An unexpected error occurred while processing the request."
         };
     }
 }
